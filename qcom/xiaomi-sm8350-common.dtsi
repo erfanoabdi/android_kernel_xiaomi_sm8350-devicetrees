@@ -18,6 +18,7 @@
 #include "display/dsi-panel-j18s-42-06-0a-sec-dsc-cmd.dtsi"
 #include "display/xiaomi-sm8350-display.dtsi"
 #include "lahaina-thermal-overlay.dtsi"
+#include "lahaina-dtbo54-compat.dtsi"
 
 &spmi_debug_bus {
 	status = "ok";
