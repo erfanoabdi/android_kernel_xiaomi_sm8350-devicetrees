@@ -8,6 +8,17 @@ And public attribution of xiaomi platforms(like venus and so and)
 #include "haydn-audio-overlay.dtsi"
 #include "camera/haydn-sm8350-camera-sensor.dtsi"
 
+/* PM8008J is not fitted on haydn: the camera sensors take their power from PM8008I, and probing it fails on I2C */
+&qupv3_se13_i2c {
+	pm8008j@c {
+		status = "disabled";
+	};
+
+	pm8008j@d {
+		status = "disabled";
+	};
+};
+
 &soc {
 	gpio_keys {
 		hall_key {
