@@ -543,24 +543,6 @@
 			no-map;
 		};
 
-		/*
-		 * haydn bring-up: pstore that survives a reset into fastboot and
-		 * the next `fastboot boot`. It sits in the middle of the UEFI
-		 * "Kernel" region (0xa0000000-0xb0000000, Reserv, in the haydn
-		 * uefiplat): UEFI never allocates from it, and ABL only places
-		 * the kernel at its bottom and the ramdisk and DTB at its top.
-		 * Free memory outside it, such as 0xb0000000, is reused by UEFI
-		 * (the fastboot download and image buffers) and came back empty.
-		 */
-		ramoops_mem: ramoops@a8000000 {
-			compatible = "ramoops";
-			reg = <0x0 0xa8000000 0x0 0x400000>;
-			console-size = <0x200000>;
-			pmsg-size = <0x100000>;
-			record-size = <0x40000>;
-			ecc-size = <16>;
-		};
-
 		dfps_data_memory: dfps_data_region {
 			reg = <0x0 0xec900000 0x0 0x100000>;
 			label = "dfps_data_region";
