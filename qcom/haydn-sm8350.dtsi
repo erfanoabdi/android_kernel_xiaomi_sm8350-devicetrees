@@ -525,6 +525,10 @@ And public attribution of xiaomi platforms(like venus and so and)
 	thermal-message {
 		board-sensor = "VIRTUAL-SENSOR0";
 	};
+
+	thermal_screen: thermal-screen {
+		panel = <&dsi_k11_38_08_0a_dsc_cmd>;
+	};
 };
 
 &removed_mem {
