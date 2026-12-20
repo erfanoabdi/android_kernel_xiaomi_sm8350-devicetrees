@@ -15,3 +15,6 @@ dtb-$(CONFIG_ARCH_LAHAINA) += lahaina-vm-mtp.dtb \
 	lahaina-vm-cdp.dtb \
 	lahaina-vm-qrd.dtb
 endif
+
+# Board overlays from the xiaomi devicetrees repo, merged into this directory
+-include $(srctree)/$(src)/Makefile.xiaomi
