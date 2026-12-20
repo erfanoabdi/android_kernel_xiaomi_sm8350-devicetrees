@@ -1,11 +1,14 @@
-# android_kernel_qcom_sm8350-devicetrees
+# android_kernel_xiaomi_sm8350-devicetrees
 
-Out-of-tree SoC devicetrees for Qualcomm SM8350 (lahaina / lahainap), laid out
-like LineageOS `android_kernel_qcom_sm8450-devicetrees`.
+Xiaomi Mi 11i (haydn) board devicetrees on top of
+`android_kernel_qcom_sm8350-devicetrees`.
 
-- `bindings/` – msm-5.4 vendor devicetree bindings (documentation)
-- `include/dt-bindings/` – vendor dt-bindings headers not carried by the kernel
-- `qcom/` – lahaina SoC/PMIC/board dts(i), `display/` and `camera/` (with their `bindings/`)
+- `qcom/haydn-sm8350-overlay.dts` – the device overlay (built as `haydn-sm8350-overlay.dtbo`)
+- `qcom/haydn-sm8350.dtsi`, `haydn-pinctrl.dtsi`, `haydn-audio-overlay.dtsi`
+- `qcom/xiaomi-sm8350-common.dtsi` – Xiaomi board settings shared by sm8350 devices
+- `qcom/display/` – Xiaomi DSI panels and their node overrides
+- `qcom/camera/haydn-sm8350-camera-sensor.dtsi` – Mi 11i camera sensors
+- `qcom/Makefile.xiaomi` – dtbo rules, included by the generic `qcom/Makefile`
 
 ## Supported base
 
@@ -14,11 +17,7 @@ like LineageOS `android_kernel_qcom_sm8450-devicetrees`.
 
 ## Consumption
 
-Mount the repo as `arch/arm64/boot/dts/vendor` (symlink or kernel_dtstree);
-`qcom/Makefile` adds `../include` to `DTC_INCLUDE`. Device overlays and panels
-come from the device devicetree repos built on top of this one.
-
-`include/dt-bindings/clock/mdss-5nm-pll-clk.h` changes IDs of a header that
-already exists in the kernel (shadow CPHY clocks added), and kbuild searches the
-kernel's `include/dt-bindings` first. The kernel's copy (also used by the
-display driver) must be replaced by this one.
+Merge `qcom/` over the `qcom/` directory of the generic repo (for example
+`rsync -a qcom/ <dts root>/qcom/`) and build with `CONFIG_ARCH_LAHAINA` and
+`CONFIG_BUILD_ARM64_DT_OVERLAY`. The overlay targets `lahaina.dtb`,
+`lahaina-v2.dtb` and `lahaina-v2.1.dtb`.
