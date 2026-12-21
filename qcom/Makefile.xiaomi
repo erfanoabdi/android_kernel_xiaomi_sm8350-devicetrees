@@ -4,7 +4,17 @@
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 ifeq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
 dtbo-$(CONFIG_ARCH_LAHAINA) += haydn-sm8350-overlay.dtbo
+dtbo-$(CONFIG_ARCH_LAHAINA) += venus-sm8350-overlay.dtbo
+dtbo-$(CONFIG_ARCH_LAHAINA) += mars-sm8350-overlay.dtbo
+dtbo-$(CONFIG_ARCH_LAHAINA) += star-sm8350-overlay.dtbo
+dtbo-$(CONFIG_ARCH_LAHAINA) += odin-sm8350-overlay.dtbo
+dtbo-$(CONFIG_ARCH_LAHAINA) += cetus-sm8350-overlay.dtbo
 
 haydn-sm8350-overlay.dtbo-base := lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
+venus-sm8350-overlay.dtbo-base := lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
+mars-sm8350-overlay.dtbo-base := lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
+star-sm8350-overlay.dtbo-base := lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
+odin-sm8350-overlay.dtbo-base := lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
+cetus-sm8350-overlay.dtbo-base := lahaina.dtb lahaina-v2.dtb lahaina-v2.1.dtb
 endif
 endif
